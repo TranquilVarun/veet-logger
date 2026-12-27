@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use VEET Logger, please cite the version of the software you used."
+type: software
+title: "VEET Logger: A mobile field diary for visual environment and screen use"
+version: "1.0.0"
+repository-code: "https://github.com/TranquilVarun/veet-logger"
+license: MIT
+authors:
+  - given-names: Varun
+    family-names: Verma
+  - given-names: Elise
+    family-names: Harb
+abstract: >-
+  VEET Logger records self-reported intervals of visual activity, screen use,
+  environmental conditions and wearable device use. Participants can time an
+  activity or enter an interval retrospectively. The diary exports UTC and
+  local timestamps for comparison with independently recorded sensor data.
+keywords:
+  - field diary
+  - visual environment
+  - screen use
+  - wearable sensors
+  - vision research
