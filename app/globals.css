@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Field-instrument palette: warm paper, hard ink, one ultramarine accent.
+     High contrast + 2px borders for full-sun outdoor legibility. */
+  --color-paper: #f6f4ec;
+  --color-card: #fffdf6;
+  --color-ink: #191711;
+  --color-muted: #6e695a;
+  --color-line: #ddd8c6;
+  --color-accent: #2424c8;
+  --color-accent-deep: #1a1a97;
+  --color-good: #1e7a3c;
+  --color-warn: #a85b07;
+  --color-danger: #b3261e;
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle paper grain so flat areas don't read as dead screen-white. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(
+      rgba(25, 23, 17, 0.055) 1px,
+      transparent 1px
+    ),
+    radial-gradient(rgba(25, 23, 17, 0.03) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Keep iOS from auto-zooming form fields. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 180ms ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 240ms ease-out both;
+}
+
+@keyframes rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.animate-rec {
+  animation: rec-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade-up,
+  .animate-rec {
+    animation: none;
+  }
+}

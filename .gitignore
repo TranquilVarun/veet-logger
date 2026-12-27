@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/icons/
 
 # misc
 .DS_Store
@@ -41,12 +42,9 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
-/playwright-report/
-/test-results/
 /supabase/.temp/
 /supabase/.branches/
 *.csv
-!examples/synthetic_entries.csv
 *.zip
 *.log
 *.sql.gz
